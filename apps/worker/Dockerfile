@@ -13,8 +13,7 @@ COPY packages/db/package.json ./packages/db/
 COPY packages/infra/package.json ./packages/infra/
 COPY apps/worker/package.json ./apps/worker/
 
-RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
-    pnpm install --frozen-lockfile --filter @clauseguard/worker...
+RUN pnpm install --frozen-lockfile --filter @clauseguard/worker...
 
 COPY packages ./packages
 COPY apps/worker ./apps/worker
