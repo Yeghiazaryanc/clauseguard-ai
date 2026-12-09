@@ -20,7 +20,7 @@ COPY apps/worker ./apps/worker
 ENV NODE_ENV=production
 RUN pnpm --filter @clauseguard/worker... build
 
-FROM node:20-alpine AS runner
+FROM base AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
@@ -31,14 +31,15 @@ RUN addgroup --system --gid 1001 clauseguard \
 
 COPY --from=builder --chown=worker:clauseguard /app/package.json ./package.json
 COPY --from=builder --chown=worker:clauseguard /app/pnpm-workspace.yaml ./pnpm-workspace.yaml
+COPY --from=builder --chown=worker:clauseguard /app/tsconfig.base.json ./tsconfig.base.json
 COPY --from=builder --chown=worker:clauseguard /app/node_modules ./node_modules
 COPY --from=builder --chown=worker:clauseguard /app/packages ./packages
 COPY --from=builder --chown=worker:clauseguard /app/apps/worker ./apps/worker
 
+WORKDIR /app/apps/worker
+RUN test -f src/index.ts && test -x ./node_modules/.bin/tsx
+
 USER worker
 EXPOSE 4000
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-  CMD wget -qO- http://127.0.0.1:4000/health > /dev/null || exit 1
-
-CMD ["node", "apps/worker/dist/index.js"]
+CMD ["./node_modules/.bin/tsx", "src/index.ts"]

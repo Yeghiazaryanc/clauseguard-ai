@@ -425,7 +425,7 @@ function startHealthServer(port: number): Server {
     res.end(JSON.stringify({ error: 'Not Found' }));
   });
 
-  server.listen(port);
+  server.listen(port, "0.0.0.0");
   return server;
 }
 
@@ -490,7 +490,8 @@ async function bootstrapWorker(): Promise<void> {
   }, STALE_UPLOAD_SWEEP_INTERVAL_MS);
   cleanupTimer.unref();
 
-  const healthServer = startHealthServer(env.WORKER_PORT);
+  const healthPort = Number(process.env.PORT) || env.WORKER_PORT;
+  const healthServer = startHealthServer(healthPort);
   log.info(
     {
       queue: QUEUE_NAMES.DOCUMENT_INGEST,
