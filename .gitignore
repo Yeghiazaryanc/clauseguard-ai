@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & Cache
+.next/
+dist/
+out/
+.turbo/
+*.tsbuildinfo
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Testing & Coverage
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

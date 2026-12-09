@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --surface-canvas: #faf9f6;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #f2f0ea;
+  --surface-obsidian: #0c1814;
+  --surface-obsidian-card: #12231d;
+  --border-subtle: #e6e3da;
+  --border-strong: #d2cdc0;
+  --text-primary: #101915;
+  --text-secondary: #48544f;
+  --text-muted: #727f7a;
+  --accent-emerald: #0f5c47;
+  --accent-emerald-hover: #0a4636;
+  --accent-emerald-bright: #10b981;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, Cambria, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bg-editorial-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(15, 92, 71, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 92, 71, 0.055) 1px, transparent 1px);
+}
